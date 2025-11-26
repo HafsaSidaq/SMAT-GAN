@@ -1,1 +1,11 @@
-# MAT-GAN
+The dataset used in this study consists of two components: the AcouBlink real dataset and the MATGAN-generated synthetic dataset.
+
+1. AcouBlink Real Dataset (acoublink_dataset.csv)
+The AcouBlink dataset comprises 670 labeled real samples collected using an HP ProBook 440 G5 laptop. The system emits inaudible continuous acoustic waves (18–22 kHz) through the built-in speaker, and the reflected signals captured by the laptop microphone are used to identify eye blinks. Data collection involved 67 participants (35 males, 32 females) aged 18–50 years and measuring 150–180 cm in height. To ensure demographic and physiological diversity, participants were selected from South Asia, East Asia, Eastern Europe, and Africa, introducing variations in facial structure and eye morphology.
+
+Experiments were conducted under different environmental and physical conditions to assess system robustness. Data was collected across three environments (TV lounge, laboratory, and bedroom), at distances of 50–75 cm, and with face orientations ranging from 0° to 60°. Illumination levels varied between 50 and 1450 lux. Blink speeds were categorized into slow (<10 blinks/min), normal (15–20 blinks/min), and fast (25–30 blinks/min). To further test the system’s adaptability, participants performed tasks while wearing various types of eyewear, including no glasses, prescription glasses, polarized lenses, tinted glasses, and metallic frames.
+
+For every recorded sample, Fast Fourier Transform (FFT) features were extracted to distinguish between blink and non-blink events. Each instance was labeled as ‘B’ (blink) or ‘N’ (non-blink). The final dataset includes 332 blink samples and 338 non-blink samples.
+
+2. MATGAN Synthetic Dataset (synthetic_dataset.csv)
+To address the limited size of real data and examine the potential of generative augmentation, a synthetic dataset was produced using MATGAN, a Mixed-Attribute Tabular Generative Adversarial Network. MATGAN was trained on the AcouBlink dataset to learn acoustic blink patterns in the FFT domain. The resulting synthetic dataset includes 506 blink samples and 500 non-blink samples, totaling 1006 synthetic instances. This dataset allows assessment of whether synthetic samples can effectively replicate real acoustic behaviors and enhance machine learning performance when combined with real data.
